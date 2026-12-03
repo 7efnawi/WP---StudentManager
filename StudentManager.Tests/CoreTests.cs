@@ -46,4 +46,37 @@ public class CoreTests
         Person teacher = new Teacher("Dr. Mona Adel", 45, "C#");
         Assert.AreEqual("Teacher: Dr. Mona Adel, 45, teaches C#", teacher.Describe());
     }
+
+    [TestMethod]
+    public void StudentAnalytics_ComputesHighestAverageAndPassedCount()
+    {
+        Student[] students =
+        [
+            new Student("Ali Hassan", 20, "CS", 88.5),
+            new Student("Lina Samir", 21, "IT", 92.0),
+            new Student("Omar Khaled", 19, "Business", 58.0)
+        ];
+
+        Student? highest = StudentAnalytics.Highest(students);
+        double average = StudentAnalytics.Average(students);
+        int passed = StudentAnalytics.CountPassed(students);
+
+        Assert.IsNotNull(highest);
+        Assert.AreEqual("Lina Samir", highest.Name);
+        Assert.AreEqual(92.0, highest.Grade, 0.001);
+        Assert.AreEqual(79.5, average, 0.001);
+        Assert.AreEqual(2, passed);
+    }
+
+    [TestMethod]
+    public void StudentAnalytics_BoundaryGrade60CountsAsPassed_AndEmptyReturnsDefaults()
+    {
+        Student[] boundary = [new Student("Exact Pass", 20, "CS", 60.0)];
+        Assert.AreEqual(1, StudentAnalytics.CountPassed(boundary));
+
+        Student[] empty = [];
+        Assert.IsNull(StudentAnalytics.Highest(empty));
+        Assert.AreEqual(0.0, StudentAnalytics.Average(empty), 0.001);
+        Assert.AreEqual(0, StudentAnalytics.CountPassed(empty));
+    }
 }
