@@ -17,6 +17,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\StudentManager.Core\StudentManager.Core.csproj" />
+    <ProjectReference Include="..\StudentManager.App\StudentManager.App.csproj" />
   </ItemGroup>
 
 </Project>
