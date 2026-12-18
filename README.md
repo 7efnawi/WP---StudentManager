@@ -1,40 +1,57 @@
-# Student Manager — Windows Programming I (Take-Home Project)
+# 🎓 Student Manager — Windows Programming I
 
-A three-part C# / .NET 10 solution combining Console OOP, Windows Forms UI, and parameterized ADO.NET with SQL Server (`StudentDb`).
+A three-part C# / .NET 10 solution that grows from console OOP to a Windows Forms desktop app backed by parameterized ADO.NET and SQL Server — with an MSTest suite covering the domain rules and the database layer.
 
-## Solution Structure
+**Take-home project — Windows Programming I, NCT.**
 
-- **`StudentManager.Core/`** — Console application (OOP hierarchy: `IGradable`, `Person`, `Student`, `Teacher`, `StudentAnalytics`, `do-while` + `switch` menu, `TryParse` input loops, up to 20 students).
-- **`StudentManager.App/`** — Windows Forms desktop application (`LoginForm` with 3-attempt lockout, `MainForm` with `MenuStrip`, `StatusStrip`, `Timer`, `ColorDialog`, `DataGridView`, parameterized `StudentRepository`, live `LIKE` search, `ExecuteScalar` stats, and `Student.GetLetter()`).
-- **`StudentManager.Tests/`** — MSTest suite covering domain rules, analytics, login lockout, and SQL Server repository CRUD/search/stats.
-- **`StudentDb.sql`** — SQL setup script creating `StudentDb`, `dbo.Students`, and 3 seed rows.
+## ✨ Highlights
 
-## Setup & Run
+- **Part 1 — Console OOP**: `IGradable` / `Person` / `Student` / `Teacher` hierarchy, `StudentAnalytics`, menu loop with `TryParse` input validation, up to 20 students
+- **Part 2 — Windows Forms UI**: `LoginForm` with 3-attempt lockout, `MainForm` with `MenuStrip`, `StatusStrip`, `Timer`, `ColorDialog`, and a `DataGridView` grid
+- **Part 3 — ADO.NET + SQL Server**: parameterized `StudentRepository` (no string-built SQL), live `LIKE` search, `ExecuteScalar` stats, letter grades via `Student.GetLetter()`
+- **Tested**: MSTest suite over domain rules, analytics, login lockout, and repository CRUD/search/stats against SQL Server
 
-1. **Provision Database (`StudentDb`):**
+## 🛠 Tech Stack
+
+C# · .NET 10 · Windows Forms · ADO.NET · SQL Server Express · MSTest
+
+## 📁 Solution Structure
+
+```
+├── StudentManager.Core/    # Console app — OOP hierarchy & analytics
+├── StudentManager.App/     # WinForms app — login, CRUD grid, live search
+├── StudentManager.Tests/   # MSTest suite
+└── StudentDb.sql           # Creates StudentDb, dbo.Students + 3 seed rows
+```
+
+## 🚀 Setup & Run
+
+**Prerequisites:** .NET 10 SDK, SQL Server Express (`.\SQLEXPRESS`), Windows.
+
+1. **Provision the database**
    ```powershell
    sqlcmd -S .\SQLEXPRESS -E -C -i StudentDb.sql
    ```
-   *(Configured for `.\SQLEXPRESS` in `StudentManager.App/Data/Db.cs`; see comment if switching to `(localdb)\MSSQLLocalDB`.)*
+   *(Instance configured in `StudentManager.App/Data/Db.cs`; see the comment there if switching to `(localdb)\MSSQLLocalDB`.)*
 
-2. **Build & Test:**
+2. **Build & test**
    ```powershell
    dotnet build StudentManager.sln
    dotnet test StudentManager.sln
    ```
 
-3. **Run Console App (Part 1):**
+3. **Run the console app (Part 1)**
    ```powershell
    dotnet run --project StudentManager.Core/StudentManager.Core.csproj
    ```
 
-4. **Run Windows Forms App (Part 2 & 3):**
+4. **Run the Windows Forms app (Parts 2 & 3)**
    ```powershell
    dotnet run --project StudentManager.App/StudentManager.App.csproj
    ```
-   - Default credentials: **`admin`** / **`1234`** (locks after 3 failed attempts).
+   Default credentials: **`admin`** / **`1234`** — locks after 3 failed attempts.
 
-## Screenshots
+## 📸 Screenshots
 
 ### Login Screen (`LoginForm`)
 ![Login Screen](docs/screenshots/Screenshot%202026-12-03%20190548.png)
